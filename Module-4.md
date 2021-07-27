@@ -26,24 +26,24 @@ and click on the administration console.
 Create new Realm and add new client to it(Client protocol should be openid-Connect)
 
 * ### Client settings
-* Access Type - confidential
-* Service Accounts Enabled - ON
-* Authorization Enabled - ON
-* Valid Redirect URIs - URI after redirect
-* ID Token Signature Algorithm - HS256
-* User Info Signed Response Algorithm - HS256
-* Request Object Signature Algorithm - HS256
-* In credentials, Client Authenticator - Client id and Secret
+  * Access Type - confidential
+  * Service Accounts Enabled - ON
+  * Authorization Enabled - ON
+  * Valid Redirect URIs - URI after redirect
+  * ID Token Signature Algorithm - HS256
+  * User Info Signed Response Algorithm - HS256
+  * Request Object Signature Algorithm - HS256
+  * In credentials, Client Authenticator - Client id and Secret
 
 * ### Roles
-* admin
-* user
+  * admin
+  * user
 
 * ### Identify Providers
-To create one, just click on Identify Providers tab -> add provider and choose one. In settings you just need to specify Client ID, and Client Secret. To obtain them, you need to create application on indetify provider you choose
+  * To create one, just click on Identify Providers tab -> add provider and choose one. In settings you just need to specify Client ID, and Client Secret. To obtain them, you need to create application on indetify provider you choose
 
 ## 3. Spring application configuration
-First of all, add specific values to application.properties
+First of all, add specific values to application.properties:
 
 * keycloak.realm= Realm name
 * keycloak.auth-server-url=http://localhost:8180/auth
