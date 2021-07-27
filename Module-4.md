@@ -3,11 +3,13 @@
 * **implementation group: 'org.keycloak', name: 'keycloak-spring-boot-starter', version: '14.0.0'** - Keycloak
 * **id "io.spring.dependency-management" version "1.0.11.RELEASE"** - PLUGIN FOR GRADLE
 
-`dependencyManagement {
+```Gradle
+dependencyManagement {
     imports {
         mavenBom "org.keycloak.bom:keycloak-adapter-bom:14.0.0"
     }
-}`
+}
+```
 
 ## 2. Keycloak server 
 Download here : https://www.keycloak.org/downloads
@@ -80,7 +82,8 @@ public class WebSecurityConfig extends KeycloakWebSecurityConfigurerAdapter {
         httpSecurity.csrf().disable().authorizeRequests().anyRequest().permitAll()
                 .and().addFilterAfter(new UserFilter(userService), BasicAuthenticationFilter.class);
     }
-}```
+}
+```
 
 **Custom User filter**
 
@@ -105,7 +108,8 @@ public class UserFilter extends GenericFilterBean {
         }
         chain.doFilter(request, response);
     }
-}```
+}
+```
 
 And you need to specify what controller methods you want to secure : 
 `@PreAuthorize("hasAuthority('admin')")` -  for example
