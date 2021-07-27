@@ -51,7 +51,8 @@ First of all, add specific values to application.properties
 
 **WebSecurityConfig**
 
-`@KeycloakConfiguration
+```Java
+@KeycloakConfiguration
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 @RequiredArgsConstructor
 public class WebSecurityConfig extends KeycloakWebSecurityConfigurerAdapter {
@@ -79,13 +80,14 @@ public class WebSecurityConfig extends KeycloakWebSecurityConfigurerAdapter {
         httpSecurity.csrf().disable().authorizeRequests().anyRequest().permitAll()
                 .and().addFilterAfter(new UserFilter(userService), BasicAuthenticationFilter.class);
     }
-}`
+}```
 
 **Custom User filter**
 
 To add new users to database
 
-`@Slf4j
+```Java
+@Slf4j
 @RequiredArgsConstructor
 public class UserFilter extends GenericFilterBean {
 
@@ -103,7 +105,7 @@ public class UserFilter extends GenericFilterBean {
         }
         chain.doFilter(request, response);
     }
-}`
+}```
 
 And you need to specify what controller methods you want to secure : 
 `@PreAuthorize("hasAuthority('admin')")` -  for example
